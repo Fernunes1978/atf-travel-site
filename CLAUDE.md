@@ -147,3 +147,14 @@ e pontual — mas prefira sempre manter o `.body.html` como fonte de verdade).
   em HEIC não conversíveis neste ambiente. Confirmar com o usuário se já tem JPGs antes de retomar.
 - **Alentejo, Portugal**: já teve menos de 6 fotos sem pessoas disponíveis em algum momento — verificar
   contagem atual em `assets/destinos/alentejo-portugal/` antes de assumir que está completo.
+
+## Folheto PDF da casa de Orlando para agências
+
+`scripts/folheto-orlando/folheto.html` é o modelo A4 (6 páginas) da casa de Orlando sem a marca ATF,
+com placeholders `{{NOME}}` e `{{LOGO}}` para a agência parceira. Gerar com:
+```
+scripts/folheto-orlando/gerar.sh "Wembley Viagens" scripts/folheto-orlando/logos/wembley.png Casa-Orlando-ChampionsGate-Wembley.pdf
+```
+Usa o Chrome headless e as fotos de `casa-orlando/fotos/`. O logo precisa ser PNG com fundo
+transparente (guardar em `scripts/folheto-orlando/logos/`); logos coloridos ficam sobre um fundo
+branco na capa e no quadro de reserva. Os PDFs gerados não vão para o git.

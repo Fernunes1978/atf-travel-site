@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Casa de Férias em Orlando · ChampionsGate</title>
+<!--
+  Modelo do folheto em PDF da casa de Orlando para agências parceiras.
+  Gerar com: scripts/folheto-orlando/gerar.sh "<Nome da agência>" <logo.png> <saida.pdf>
+  {{NOME}} = nome da agência · {{LOGO}} = caminho absoluto file:/// do logo (PNG transparente)
+-->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<base href="../../casa-orlando/fotos/">
+<style>
+  @page{size:A4;margin:0}
+  :root{--ink:#16212A;--gold:#A8875A;--gold-soft:#C9AE85;--snow:#F7F5F1;--stone:#E8E3DA;--text:#2B2F33;--muted:#6B7177;--line:#DDD6CA;
+        --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1,h2,h3,.fact b{font-variant-numeric:lining-nums}
+  body{font-family:var(--sans);font-weight:300;color:var(--text);font-size:10.5pt;line-height:1.55}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:var(--snow);padding:16mm 16mm 14mm}
+  .page:last-child{page-break-after:auto}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .eyebrow{font-size:7.5pt;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);line-height:1.1}
+  h2{font-size:26pt;margin:2mm 0 4mm}
+  h3{font-size:15pt}
+  .lead{font-size:11pt;color:var(--text);max-width:150mm}
+  .foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font-size:7pt;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:3mm}
+  .flogo{width:auto !important;height:9mm !important;object-fit:contain;margin-top:-2mm}
+  ul.dots{list-style:none}
+  ul.dots li{padding:1.6mm 0 1.6mm 5mm;position:relative;border-bottom:1px solid var(--line)}
+  ul.dots li::before{content:"";position:absolute;left:0;top:3.6mm;width:1.8mm;height:1.8mm;background:var(--gold);transform:rotate(45deg)}
+  figure{position:relative}
+  figcaption{font-size:8pt;color:var(--muted);margin-top:1.5mm}
+
+  /* Capa */
+  .cover{padding:0;background:var(--ink);color:#fff}
+  .cover .photo{height:162mm}
+  .cover .photo img{object-position:50% 60%}
+  .cover .txt{padding:12mm 16mm 0}
+  .cover h1{color:#fff;font-size:38pt;margin:3mm 0 4mm}
+  .cover h1 em{color:var(--gold-soft);font-style:italic;font-weight:400}
+  .cover p{color:rgba(255,255,255,.82);font-size:11.5pt;max-width:160mm}
+  .facts{display:flex;margin-top:9mm;border-top:1px solid rgba(201,174,133,.35)}
+  .fact{flex:1;padding-top:5mm}
+  .fact b{display:block;font-family:var(--serif);font-size:28pt;font-weight:500;color:var(--gold-soft);line-height:1}
+  .fact span{font-size:7.5pt;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .cover-logo{position:absolute;right:16mm;bottom:9mm;width:auto !important;height:24mm !important;object-fit:contain;background:#fff;padding:2.5mm 4mm}
+
+  /* Casa */
+  .casa-top{display:grid;grid-template-columns:1fr 1fr;gap:9mm;align-items:start}
+  .gal-big{height:88mm;margin-top:7mm}
+  .gal-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:4mm}
+  .gal-row figure > div{height:44mm}
+
+  /* Quartos */
+  .beds{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm}
+  .bed{background:#fff;border:1px solid var(--line)}
+  .bed .ph{height:58mm;display:grid;gap:1mm}
+  .bed .ph.two{grid-template-columns:1fr 1fr}
+  .bed .bd{padding:4mm 5mm 5mm}
+  .tag{font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .bed h3{margin:1mm 0 1.5mm}
+  .bed p{font-size:9.5pt;color:var(--muted);min-height:9mm}
+  .meta{display:flex;flex-wrap:wrap;gap:1.5mm;margin-top:3mm}
+  .meta span{font-size:7.5pt;border:1px solid var(--line);padding:.8mm 2.5mm;color:var(--text)}
+
+  /* Piscina */
+  .pool-photos{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:92mm;gap:4mm;height:92mm;margin-top:6mm}
+  .pool-photos > div{min-height:0;overflow:hidden}
+  .pool-photos .stack{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:4mm}
+  .pool-photos .stack img{min-height:0}
+  .pool-txt{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:7mm}
+  .amen{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:5mm}
+  .amen div{background:#fff;padding:3.5mm 3.5mm}
+  .amen b{display:block;font-family:var(--serif);font-size:12pt;font-weight:500;color:var(--ink)}
+  .amen span{font-size:8pt;color:var(--muted)}
+
+  /* Resort */
+  .resort{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm}
+  .resort figure > div{height:52mm}
+  .resort strong{display:block;font-family:var(--serif);font-size:13pt;font-weight:500;color:var(--ink);margin-top:2mm}
+  .chips{display:flex;flex-wrap:wrap;gap:2mm;margin-top:5mm}
+  .chips span{font-size:8pt;letter-spacing:.06em;border:1px solid var(--gold-soft);color:var(--ink);padding:1.2mm 3.5mm}
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:12mm;padding-top:10mm;border-top:1px solid var(--line);align-items:start}
+  .loc .ph{height:78mm}
+  .loc-list{list-style:none;margin-top:4mm;border-top:1px solid var(--line)}
+  .loc-list li{display:flex;justify-content:space-between;gap:4mm;padding:2.6mm 0;border-bottom:1px solid var(--line);font-size:9.5pt}
+  .loc-list li span:last-child{color:var(--muted);text-align:right}
+
+  /* Informações */
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6mm}
+  .card{background:#fff;border-top:2px solid var(--gold);padding:5mm}
+  .card h3{font-size:13.5pt;margin-bottom:2mm}
+  .card ul{list-style:none}
+  .card li{font-size:9pt;color:var(--muted);padding:1.6mm 0;border-bottom:1px solid var(--line)}
+  .card li:last-child{border:0}
+  .faq{margin-top:9mm}
+  .faq dl{margin-top:3mm;columns:2;column-gap:9mm}
+  .faq dt{font-family:var(--serif);font-size:12pt;font-weight:500;color:var(--ink);break-after:avoid}
+  .faq dd{font-size:9pt;color:var(--muted);margin:0.5mm 0 3.5mm;break-inside:avoid}
+  .reserva{position:absolute;left:16mm;right:16mm;bottom:20mm;background:var(--ink);color:#fff;padding:9mm 10mm;display:grid;grid-template-columns:1.25fr 1fr;gap:9mm;align-items:center}
+  .reserva h2{color:#fff;font-size:22pt;margin:1.5mm 0 2.5mm}
+  .reserva p{font-size:9.5pt;color:rgba(255,255,255,.8)}
+  .stamp{border:1px solid rgba(201,174,133,.35);height:38mm;padding:4mm 6mm;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3mm}
+  .stamp span{font-size:7pt;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft)}
+  .stamp img{width:auto;height:26mm;object-fit:contain;background:#fff;padding:2mm 4mm}
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="page cover">
+  <img class="cover-logo" src="{{LOGO}}" alt="{{NOME}}">
+  <div class="photo"><img src="fachada-aerea.jpg" alt=""></div>
+  <div class="txt">
+    <span class="eyebrow" style="color:var(--gold-soft)">ChampionsGate Resort · Orlando, Flórida</span>
+    <h1>Casa de férias em Orlando, <em>a 18 minutos da Disney</em></h1>
+    <p>Uma casa inteira para a família ou o grupo: espaço de verdade, piscina privativa e um resort completo no condomínio, com parque aquático, cinema e restaurante.</p>
+    <div class="facts">
+      <div class="fact"><b>10</b><span>Hóspedes</span></div>
+      <div class="fact"><b>4</b><span>Quartos</span></div>
+      <div class="fact"><b>3</b><span>Banheiros</span></div>
+      <div class="fact"><b>1</b><span>Piscina privativa</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. A CASA -->
+<section class="page">
+  <div class="casa-top">
+    <div>
+      <span class="eyebrow">A casa</span>
+      <h2>Espaço de casa, estrutura de resort</h2>
+      <p class="lead">Em vez de dividir a família em quartos de hotel, todos juntos numa casa moderna e totalmente mobiliada, com sala integrada à cozinha e à mesa de jantar, cozinha completa e piscina exclusiva.</p>
+    </div>
+    <ul class="dots" style="margin-top:6mm">
+      <li>Casa espaçosa de conceito aberto, totalmente mobiliada</li>
+      <li>Piscina privativa com espreguiçadeiras e cerca de segurança</li>
+      <li>Quartos temáticos, incluindo um quarto Star Wars</li>
+      <li>A 18 minutos da Disney, com acesso fácil à rodovia I-4</li>
+      <li>Resort no condomínio: parque aquático, cinema, restaurante e golfe</li>
+      <li>Condomínio fechado com estacionamento gratuito</li>
+      <li>Lavadora e secadora na casa</li>
+    </ul>
+  </div>
+  <figure class="gal-big"><img src="sala-jantar-cozinha.jpg" alt=""></figure>
+  <figcaption>Jantar, cozinha e sala integrados</figcaption>
+  <div class="gal-row">
+    <figure><div><img src="cozinha.jpg" alt=""></div><figcaption>Cozinha completa com ilha</figcaption></figure>
+    <figure><div><img src="sala-estar.jpg" alt=""></div><figcaption>Sala de estar com smart TV</figcaption></figure>
+    <figure><div><img src="hall-entrada.jpg" alt=""></div><figcaption>Hall de entrada</figcaption></figure>
+  </div>
+  <div class="foot"><img class="flogo" src="{{LOGO}}" alt="{{NOME}}"><span>02</span></div>
+</section>
+
+<!-- 3. QUARTOS -->
+<section class="page">
+  <span class="eyebrow">Os quartos</span>
+  <h2>Quatro quartos para até 10 pessoas</h2>
+  <p class="lead">Duas suítes com cama king e banheiro privativo, mais dois quartos com cama de casal e cama de solteiro, que dividem um banheiro completo.</p>
+  <div class="beds">
+    <article class="bed">
+      <div class="ph"><img src="suite-terreo.jpg" alt=""></div>
+      <div class="bd"><span class="tag">Quarto 1 · Térreo</span><h3>Suíte com cama king</h3>
+        <p>Suíte no térreo, ideal para avós ou para quem prefere evitar escadas.</p>
+        <div class="meta"><span>Cama king</span><span>2 hóspedes</span><span>Banheiro privativo</span></div></div>
+    </article>
+    <article class="bed">
+      <div class="ph"><img src="suite-master.jpg" alt=""></div>
+      <div class="bd"><span class="tag">Quarto 2 · 2º andar</span><h3>Suíte master</h3>
+        <p>A suíte principal da casa, com cama king, armário amplo e banheiro privativo.</p>
+        <div class="meta"><span>Cama king</span><span>2 hóspedes</span><span>Banheiro privativo</span></div></div>
+    </article>
+    <article class="bed">
+      <div class="ph two"><img src="quarto-orange.jpg" alt=""><img src="quarto-orange-2.jpg" alt=""></div>
+      <div class="bd"><span class="tag">Quarto 3 · 2º andar</span><h3>Quarto Orange</h3>
+        <p>Decoração moderna e alegre, com smart TV.</p>
+        <div class="meta"><span>1 casal + 1 solteiro</span><span>3 hóspedes</span><span>Banheiro compartilhado</span></div></div>
+    </article>
+    <article class="bed">
+      <div class="ph two"><img src="quarto-star-wars-2.jpg" alt=""><img src="quarto-star-wars.jpg" alt=""></div>
+      <div class="bd"><span class="tag">Quarto 4 · 2º andar</span><h3>Quarto Star Wars</h3>
+        <p>Temático, com painel da galáxia na parede e smart TV. O preferido das crianças.</p>
+        <div class="meta"><span>1 casal + 1 solteiro</span><span>3 hóspedes</span><span>Banheiro compartilhado</span></div></div>
+    </article>
+  </div>
+  <div class="foot"><img class="flogo" src="{{LOGO}}" alt="{{NOME}}"><span>03</span></div>
+</section>
+
+<!-- 4. PISCINA + COMODIDADES -->
+<section class="page">
+  <span class="eyebrow">Piscina privativa &amp; área externa</span>
+  <h2>Piscina só da família</h2>
+  <div class="pool-photos">
+    <div><img src="piscina.jpg" alt=""></div>
+    <div class="stack"><img src="varanda.jpg" alt=""><img src="banheiro.jpg" alt=""></div>
+  </div>
+  <div class="pool-txt">
+    <p class="lead">Área da piscina protegida por tela, com espreguiçadeiras e varanda coberta para as refeições ao ar livre.</p>
+    <ul class="dots">
+      <li>Piscina exclusiva da casa, com cerca de segurança</li>
+      <li>Espreguiçadeiras, mesa de jantar e ventilador de teto</li>
+      <li>Aquecimento disponível, sob consulta</li>
+      <li>Churrasqueira disponível</li>
+    </ul>
+  </div>
+  <div style="margin-top:10mm">
+    <span class="eyebrow">Comodidades</span>
+    <h3 style="font-size:19pt;margin-top:1.5mm">Tudo o que a família precisa</h3>
+    <div class="amen">
+      <div><b>Wi-Fi rápido</b><span>Em toda a casa</span></div>
+      <div><b>Ar-condicionado</b><span>Conforto no calor da Flórida</span></div>
+      <div><b>Cozinha completa</b><span>Utensílios e eletrodomésticos</span></div>
+      <div><b>Lavadora e secadora</b><span>Na própria casa</span></div>
+      <div><b>Estacionamento</b><span>Gratuito, condomínio fechado</span></div>
+      <div><b>Churrasqueira</b><span>Na área externa</span></div>
+      <div><b>Berço e cadeirão</b><span>Para quem viaja com bebês</span></div>
+      <div><b>TVs</b><span>Na sala e nos quartos</span></div>
+    </div>
+  </div>
+  <div class="foot"><img class="flogo" src="{{LOGO}}" alt="{{NOME}}"><span>04</span></div>
+</section>
+
+<!-- 5. RESORT + LOCALIZAÇÃO -->
+<section class="page">
+  <span class="eyebrow">Infraestrutura do resort</span>
+  <h2>Um resort completo no condomínio</h2>
+  <p class="lead">Os hóspedes aproveitam a estrutura do ChampionsGate Resort, perfeita para os dias de descanso entre um parque e outro.</p>
+  <div class="resort">
+    <figure><div><img src="resort-parque-aquatico.jpg" alt=""></div><strong>Parque aquático</strong><figcaption>Lazy river, toboáguas e piscinas</figcaption></figure>
+    <figure><div><img src="resort-cinema.jpg" alt=""></div><strong>Cinema</strong><figcaption>Sala de cinema para toda a família</figcaption></figure>
+    <figure><div><img src="resort-restaurante.jpg" alt=""></div><strong>Restaurante</strong><figcaption>Restaurante e bar dentro do resort</figcaption></figure>
+  </div>
+  <div class="chips"><span>Campo de golfe</span><span>Lazy river</span><span>Toboáguas</span><span>Piscina do resort</span><span>Tiki bar</span><span>Academia</span></div>
+  <div class="loc">
+    <div class="ph"><img src="fachada.jpg" alt=""></div>
+    <div>
+      <span class="eyebrow">Localização</span>
+      <h2 style="font-size:22pt">Perto dos parques, longe do agito</h2>
+      <p style="font-size:9.5pt">O ChampionsGate fica ao sul de Orlando, numa região tranquila e cercada de resorts, com acesso rápido à rodovia I-4, que leva aos parques.</p>
+      <ul class="loc-list">
+        <li><span>Walt Disney World</span><span>cerca de 18 minutos</span></li>
+        <li><span>Rodovia I-4</span><span>acesso fácil</span></li>
+        <li><span>Condomínio</span><span>fechado, estacionamento gratuito</span></li>
+      </ul>
+      <p style="margin-top:3mm;font-size:8pt;color:var(--muted)">O endereço completo é enviado na confirmação da reserva.</p>
+    </div>
+  </div>
+  <div class="foot"><img class="flogo" src="{{LOGO}}" alt="{{NOME}}"><span>05</span></div>
+</section>
+
+<!-- 6. INFORMAÇÕES + RESERVA -->
+<section class="page">
+  <span class="eyebrow">Antes de reservar</span>
+  <h2>Informações importantes</h2>
+  <div class="info">
+    <div class="card"><h3>Regras da casa</h3><ul>
+      <li>Não são aceitos animais de estimação</li><li>Proibido fumar</li><li>Sem festas ou eventos</li><li>Respeitar o silêncio do condomínio</li></ul></div>
+    <div class="card"><h3>Aquecimento da piscina</h3><ul>
+      <li>Disponível sob consulta</li><li>Solicitar com 48 horas de antecedência</li><li>Sujeito às condições do clima</li></ul></div>
+    <div class="card"><h3>Check-in e check-out</h3><ul>
+      <li>Check-in antecipado e check-out tardio disponíveis</li><li>Solicitar com 2 dias de antecedência</li><li>Sujeito a taxa adicional e disponibilidade</li></ul></div>
+  </div>
+  <div class="faq">
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <dl>
+      <dt>Quantas pessoas a casa acomoda?</dt><dd>Até 10 hóspedes: duas suítes com cama king (2 pessoas cada) e dois quartos com cama de casal e de solteiro (3 pessoas cada). Há berço e cadeirão para bebês.</dd>
+      <dt>Qual é o valor da diária?</dt><dd>Varia conforme as datas, o número de noites e a temporada. Consulte a disponibilidade e o valor total da estadia com a {{NOME}}.</dd>
+      <dt>Os hóspedes podem usar o resort?</dt><dd>Sim: parque aquático com lazy river e toboáguas, cinema, restaurante, tiki bar, academia e campo de golfe.</dd>
+      <dt>Preciso alugar carro?</dt><dd>É recomendado. A casa tem estacionamento gratuito e fica a cerca de 18 minutos da Disney pela I-4.</dd>
+    </dl>
+  </div>
+  <div class="reserva">
+    <div>
+      <span class="eyebrow" style="color:var(--gold-soft)">Reserva</span>
+      <h2>Consulte datas e valores</h2>
+      <p>Fale com a {{NOME}}: informe as datas desejadas e quantas pessoas vão viajar para receber a disponibilidade e o valor total. Ingressos, carro e passagens podem ser incluídos no mesmo pacote.</p>
+    </div>
+    <div class="stamp"><span>Reservas com</span><img src="{{LOGO}}" alt="{{NOME}}"></div>
+  </div>
+  <div class="foot"><span>Valores e disponibilidade confirmados no momento da reserva</span><span>06</span></div>
+</section>
+
+</body>
+</html>
