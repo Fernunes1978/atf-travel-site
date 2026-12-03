@@ -7,3 +7,7 @@ assets/Courchevel 2024/
 assets/Curacao 2025/
 assets/Termas de chillan 2025/
 assets/Mendoza e Las Lenas/
+
+# Folheto PDF da casa de Orlando: arquivo temporário de render e PDFs gerados
+scripts/folheto-orlando/_render.html
+/Casa-Orlando-ChampionsGate*.pdf
