@@ -731,6 +731,29 @@ a { color: inherit; text-decoration: none; }
 .artigo-corpo { max-width: 720px; margin: 0 auto; }
 .artigo-corpo h2 { margin-top: 2em; }
 .artigo-corpo p { font-size: 1.02rem; }
+.artigo-corpo h3 { margin-top: 1.6em; }
+.artigo-capa { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.artigo-capa img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 3px; display: block; }
+.artigo-corpo figure { margin: 28px 0; }
+.artigo-corpo figure img { width: 100%; height: auto; border-radius: 3px; display: block; }
+.artigo-corpo figcaption { font-size: 0.85rem; color: var(--texto-suave); margin-top: 8px; }
+.artigo-galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.artigo-galeria.tres { grid-template-columns: repeat(3, 1fr); }
+.artigo-galeria img { aspect-ratio: 3 / 4; object-fit: cover; }
+.artigo-galeria figcaption { grid-column: 1 / -1; }
+.artigo-tabela { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.95rem; }
+.artigo-tabela th, .artigo-tabela td { padding: 10px 12px; border-bottom: 1px solid var(--borda); text-align: left; }
+.artigo-tabela th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--texto-suave); }
+.artigo-tabela td.num, .artigo-tabela th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.artigo-tabela tfoot td { font-weight: 600; border-bottom: 0; }
+.artigo-destaque { border-left: 2px solid var(--dourado-terroso); padding: 4px 0 4px 18px; margin: 24px 0; font-family: var(--fonte-display); font-size: 1.3rem; line-height: 1.4; }
+@media (max-width: 600px) {
+  .artigo-capa { padding: 0 16px; }
+  .artigo-capa img { aspect-ratio: 4 / 3; }
+  .artigo-galeria.tres { grid-template-columns: repeat(2, 1fr); }
+  .artigo-tabela { font-size: 0.85rem; }
+  .artigo-tabela th, .artigo-tabela td { padding: 8px 6px; }
+}
 .artigo-meta {
   font-size: 0.8rem;
   text-transform: uppercase;
