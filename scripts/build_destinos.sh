@@ -33,6 +33,8 @@ declare -A TITULOS=(
   [jamaica-sandals]="Jamaica (Sandals) | Viagem de Luxo | ATF Travel"
   [curacao]="Curaçao | Viagem de Luxo | ATF Travel"
   [franca]="França | Enoturismo e Gastronomia | ATF Travel"
+  [bordeaux]="Bordeaux e Saint-Émilion | Enoturismo | ATF Travel"
+  [cognac]="Cognac | Enoturismo e Gastronomia | ATF Travel"
 )
 
 declare -A DESCS=(
@@ -51,6 +53,8 @@ declare -A DESCS=(
   [jamaica-sandals]="Viagens de luxo para resorts Sandals na Jamaica, exclusivos para casais, com curadoria ATF Travel."
   [curacao]="Viagens de luxo para Curaçao, no Caribe, com curadoria de hospedagem pela ATF Travel."
   [franca]="Roteiros de enoturismo e alta gastronomia pela França, com curadoria da ATF Travel."
+  [bordeaux]="Viagens a Bordeaux e Saint-Émilion com visitas a châteaux, grands crus e mesas harmonizadas, com curadoria da ATF Travel."
+  [cognac]="Viagens a Cognac com visitas às maisons Martell e Hennessy e degustações, com curadoria da ATF Travel."
 )
 
 declare -A EN_SLUG=(
@@ -69,6 +73,8 @@ declare -A EN_SLUG=(
   [jamaica-sandals]="jamaica-sandals"
   [curacao]="curacao"
   [franca]="france"
+  [bordeaux]="bordeaux"
+  [cognac]="cognac"
 )
 
 for slug in "${!TITULOS[@]}"; do
